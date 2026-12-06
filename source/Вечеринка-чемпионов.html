@@ -829,7 +829,8 @@ function setupJoystick(seat) {
   box.addEventListener('pointerdown', e => { id = e.pointerId; const r = box.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; box.setPointerCapture(id); move(e); });
   box.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); });
   const end = e => { if (e.pointerId === id) { id = null; joyVec[seat].x = 0; joyVec[seat].y = 0; knob.style.left = '32px'; knob.style.top = '32px'; } };
-  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end); box.addEventListener('lostpointercapture',end);
+  const reset=()=>end({pointerId:id});addEventListener('blur',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
   function move(e) { let dx = e.clientX - cx, dy = e.clientY - cy; const L = Math.hypot(dx, dy), max = 40; if (L > max) { dx = dx / L * max; dy = dy / L * max; } joyVec[seat].x = dx / max; joyVec[seat].y = dy / max; knob.style.left = (32 + dx) + 'px'; knob.style.top = (32 + dy) + 'px'; }
 }
 for (let s = 0; s < 4; s++) setupJoystick(s);
@@ -2182,6 +2183,13 @@ window.__мкИгра = {
   убрать(g) { scene.remove(g); },
 };
 
+
+// Отпускаем управление, если браузер не прислал keyup/pointerup при уходе из игры.
+function resetFocusInput(){
+  keys.clear();
+}
+addEventListener('blur',resetFocusInput);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)resetFocusInput();});
 window.__dbg = {
   start(gameId, humans, bots, m) { tutAuto = true; mode = m || 'single'; humanCount = humans || 1; useBots = bots !== false; const g = GAMES.find(x => x.id === gameId) || GAMES[0]; buildRoster(); startGame(g); },
   begin() { if (curGame) beginPlay(curGame); },
