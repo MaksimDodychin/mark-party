@@ -196,7 +196,7 @@ writeFileSync(join(PWA, 'index.html'), html);
 const manifest = {
   name: 'Вечеринка чемпионов',
   short_name: 'Вечеринка',
-  description: 'Пати-игра на 2–4 игроков: 12 мини-игр, обучение перед каждой, наряды и достижения. 🎉',
+  description: 'Пати-игра на 2–4 игроков: 13 мини-игр, обучение перед каждой, наряды и достижения. 🎉',
   lang: 'ru',
   start_url: './index.html', scope: './',
   display: 'fullscreen', display_override: ['fullscreen', 'standalone'], orientation: 'landscape',
